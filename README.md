@@ -51,6 +51,7 @@ existing clock → Show Alternatives….
 
 ## Changes
 
+- **1.2**: own preview picture in the widget list
 - **1.1**: optional glow around the lit lights, adjustable edge margin
 - **1.0**: first release
 

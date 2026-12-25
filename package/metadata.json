@@ -7,7 +7,7 @@
         "Id": "io.github.bumprdlik.binaryclock",
         "License": "GPL-2.0+",
         "Name": "Alien Binary Clock",
-        "Version": "1.1",
+        "Version": "1.2",
         "Website": "https://github.com/Bumprdlik/binaryclock-plasmoid"
     },
     "X-Plasma-API-Minimum-Version": "6.0",
