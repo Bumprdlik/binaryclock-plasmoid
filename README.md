@@ -49,6 +49,9 @@ The script links the widget into `~/.local/share/plasma/plasmoids`, so keep the
 cloned folder. Then add "Alien Binary Clock" to a panel, or right-click an
 existing clock → Show Alternatives….
 
+After an update, log out and back in, or run `systemctl --user restart plasma-plasmashell`.
+Until then Plasma keeps running the old version, so new settings have no effect.
+
 ## Changes
 
 - **1.2**: own preview picture in the widget list
