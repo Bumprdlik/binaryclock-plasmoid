@@ -23,6 +23,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Layouts
 import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
@@ -38,8 +39,10 @@ Item {
 
     readonly property real thickness: vertical ? width : horizontal ? height : Math.min(width * 4 / dots, height)
     readonly property int gap: Math.max(1, Math.round(thickness * 0.05))
-    // Space between the lights and the edges of the panel
-    readonly property int edgeMargin: vertical || horizontal ? Math.min(3, gap) : gap
+    // Space between the lights and the edges of the panel (-1 = automatic). A quarter of the
+    // thickness is the limit, so that a large setting cannot make the lights disappear.
+    readonly property int autoEdgeMargin: vertical || horizontal ? Math.min(3, gap) : gap
+    readonly property int edgeMargin: Plasmoid.configuration.edgeMargin < 0 ? autoEdgeMargin : Math.min(Plasmoid.configuration.edgeMargin, thickness / 4)
 
     readonly property int dotSizeForWidth: Math.max(0, (width - 2 * edgeMargin - (dots - 1) * gap) / dots)
     readonly property int dotSizeForHeight: Math.max(0, (height - 2 * edgeMargin - 3 * gap) / 4)
@@ -70,6 +73,9 @@ Item {
 
     // Glyphs smaller than this are unreadable, so thin panels get dots
     readonly property bool useGlyphs: Plasmoid.configuration.useGlyphs && dotSize >= 8
+
+    // The software renderer has no shader effects and would not draw the lit lights at all
+    readonly property bool glow: Plasmoid.configuration.glow && GraphicsInfo.api !== GraphicsInfo.Software
 
     readonly property int dots: showSeconds ? 6 : 4
 
@@ -114,19 +120,40 @@ Item {
                     readonly property bool lit: timeVal & bitRepeater.bit
                     readonly property color lightColor: lit ? main.onColor : (main.showOffLeds ? main.offColor : "transparent")
 
-                    Rectangle {
-                        anchors.fill: parent
-                        visible: !main.useGlyphs
-                        radius: width/2
-                        color: light.lightColor
+                    // Two wide blurred copies and a narrow one under the light; the numbers are
+                    // blur radii relative to its size. One copy is too faint for thin strokes.
+                    Repeater {
+                        model: main.glow && light.lit ? [1.5, 1.5, 0.7] : []
+                        MultiEffect {
+                            required property real modelData
+                            readonly property real radius: main.dotSize * modelData
+                            anchors.fill: parent
+                            source: shape
+                            blurEnabled: true
+                            blur: 1
+                            blurMax: Math.max(2, Math.min(64, radius))
+                            blurMultiplier: Math.max(0, radius / 64 - 1)
+                        }
                     }
-                    Glyph {
+
+                    Item {
+                        id: shape
                         anchors.fill: parent
-                        visible: main.useGlyphs
-                        row: bitRepeater.index
-                        column: light.index
-                        lit: light.lit
-                        color: light.lightColor
+
+                        Rectangle {
+                            anchors.fill: parent
+                            visible: !main.useGlyphs
+                            radius: width/2
+                            color: light.lightColor
+                        }
+                        Glyph {
+                            anchors.fill: parent
+                            visible: main.useGlyphs
+                            row: bitRepeater.index
+                            column: light.index
+                            lit: light.lit
+                            color: light.lightColor
+                        }
                     }
                 }
             }

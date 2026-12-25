@@ -20,6 +20,8 @@ import org.kde.kcmutils as KCM
 KCM.SimpleKCM {
     property alias cfg_showOffLeds: showOffLedsCheckBox.checked
     property alias cfg_useGlyphs: useGlyphsCheckBox.checked
+    property alias cfg_glow: glowCheckBox.checked
+    property alias cfg_edgeMargin: edgeMarginSpinBox.value
     property alias cfg_showSeconds: showSecondsCheckBox.checked
     property alias cfg_useCustomColorForActive: useCustomColorForActiveCheckBox.checked
     property alias cfg_customColorForActive: customColorForActive.color
@@ -41,6 +43,27 @@ KCM.SimpleKCM {
         QtControls.CheckBox {
             id: useGlyphsCheckBox
             text: i18nc("@option:check", "Alien glyphs instead of dots")
+        }
+
+        QtControls.CheckBox {
+            id: glowCheckBox
+            text: i18nc("@option:check", "Glow around active lights")
+        }
+
+        Item {
+            Kirigami.FormData.isSection: true
+        }
+
+        QtControls.SpinBox {
+            id: edgeMarginSpinBox
+            Kirigami.FormData.label: i18nc("@label:spinbox Space between the lights and the edges of the panel", "Edge margin:")
+            from: -1
+            to: 50
+            textFromValue: value => value < 0 ? i18nc("@item:valuesuffix automatic margin", "Automatic") : i18nc("@item:valuesuffix pixels", "%1 px", value)
+            valueFromText: text => {
+                const number = parseInt(text);
+                return isNaN(number) ? -1 : number;
+            }
         }
 
         Item {
