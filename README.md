@@ -1,14 +1,14 @@
-# Binary Clock (responsive)
+# Alien Binary Clock
 
-A KDE Plasma 6 binary clock that fills the whole width of a vertical panel, with
-its lights drawn as alien glyphs or plain dots.
+A KDE Plasma 6 binary clock that fills the whole thickness of a panel, with its
+lights drawn as alien glyphs or plain dots.
 
-![The clock in a vertical panel, showing 04:14](screenshot.png)
+![The clock in a vertical and a horizontal panel](screenshot.png)
 
 It is a fork of KDE's own Binary Clock (kdeplasma-addons 6.8.4,
-`applets/binary-clock`). The original sizes its dots from the height, which makes
-them tiny in a vertical panel. Here, in a vertical panel, they are sized from the
-panel width and the widget's height follows.
+`applets/binary-clock`). The original's dots stay tiny in a vertical panel. Here the
+lights are sized from the panel's thickness, vertical or horizontal, and the
+widget's length follows. It also works on the desktop.
 
 ## Reading it
 
@@ -19,7 +19,7 @@ decoration.
 ## Settings
 
 - inactive lights and seconds on or off
-- alien glyphs or dots
+- alien glyphs or dots (panels thinner than about 40 px always get dots)
 - custom colours for active and inactive lights
 
 ## Install
@@ -31,7 +31,7 @@ cd binaryclock-plasmoid
 ```
 
 The script links the widget into `~/.local/share/plasma/plasmoids`, so keep the
-cloned folder. Then add "Binary Clock (responsive)" to a panel, or right-click an
+cloned folder. Then add "Alien Binary Clock" to a panel, or right-click an
 existing clock → Show Alternatives….
 
 ## License

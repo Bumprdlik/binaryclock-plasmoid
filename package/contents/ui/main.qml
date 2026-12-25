@@ -34,8 +34,8 @@ PlasmoidItem {
     height: Kirigami.Units.gridUnit * 4
 
     Plasmoid.backgroundHints: PlasmaCore.Types.DefaultBackground | PlasmaCore.Types.ConfigurableBackground
-    // Use the whole thickness of a vertical panel, without the panel's own margins
-    Plasmoid.constraintHints: Plasmoid.formFactor === PlasmaCore.Types.Vertical ? Plasmoid.CanFillArea : Plasmoid.NoHint
+    // Use the whole thickness of the panel, without the panel's own margins
+    Plasmoid.constraintHints: Plasmoid.CanFillArea
     preferredRepresentation: compactRepresentation
 
     // keep this consistent with toolTipMainText and toolTipSubText in analog-clock

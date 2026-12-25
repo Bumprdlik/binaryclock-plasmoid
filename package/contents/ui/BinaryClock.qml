@@ -31,26 +31,32 @@ import org.kde.plasma.plasmoid
 Item {
     id: main
 
-    // In a vertical panel the width is given and the height follows from it;
-    // everywhere else it is the other way round, as in the upstream widget.
+    // A panel fixes one dimension (its thickness) and the other follows from it.
+    // On the desktop both are free and the lights fit into whatever they get.
     readonly property bool vertical: formFactor === PlasmaCore.Types.Vertical
+    readonly property bool horizontal: formFactor === PlasmaCore.Types.Horizontal
 
-    readonly property int gap: vertical ? Math.max(Kirigami.Units.smallSpacing, Math.round(width * 0.05)) : Kirigami.Units.smallSpacing
-    // Space left and right of the lights
-    readonly property int sideMargin: vertical ? 3 : gap
-    readonly property real w1: (main.height-5*gap)*dots/4
+    readonly property real thickness: vertical ? width : horizontal ? height : Math.min(width * 4 / dots, height)
+    readonly property int gap: Math.max(1, Math.round(thickness * 0.05))
+    // Space between the lights and the edges of the panel
+    readonly property int edgeMargin: vertical || horizontal ? Math.min(3, gap) : gap
 
-    Layout.minimumWidth: vertical ? 0 : Math.max(20, w1)
-    Layout.maximumWidth: Infinity
-    Layout.preferredWidth: Layout.minimumWidth
+    readonly property int dotSizeForWidth: Math.max(0, (width - 2 * edgeMargin - (dots - 1) * gap) / dots)
+    readonly property int dotSizeForHeight: Math.max(0, (height - 2 * edgeMargin - 3 * gap) / 4)
+    readonly property int dotSize: vertical ? dotSizeForWidth : horizontal ? dotSizeForHeight : Math.min(dotSizeForWidth, dotSizeForHeight)
 
-    Layout.minimumHeight: vertical ? 4 * dotSize + 5 * gap : 16 + 5 * gap
-    Layout.preferredHeight: Layout.minimumHeight
-    Layout.maximumHeight: vertical ? Layout.minimumHeight : Infinity
+    // Length along the panel
+    readonly property int panelLength: (vertical ? 4 : dots) * (dotSize + gap) + gap
+
+    Layout.minimumWidth: vertical ? 0 : horizontal ? panelLength : Kirigami.Units.gridUnit * 2
+    Layout.preferredWidth: horizontal ? panelLength : -1
+    Layout.maximumWidth: horizontal ? panelLength : Infinity
+
+    Layout.minimumHeight: horizontal ? 0 : vertical ? panelLength : Kirigami.Units.gridUnit * 2
+    Layout.preferredHeight: vertical ? panelLength : -1
+    Layout.maximumHeight: vertical ? panelLength : Infinity
 
     readonly property int formFactor: Plasmoid.formFactor
-
-    readonly property bool constrained: formFactor == PlasmaCore.Types.Vertical || formFactor == PlasmaCore.Types.Horizontal
 
     readonly property bool showSeconds: root.showSeconds
 
@@ -62,15 +68,13 @@ Item {
 
     readonly property bool showOffLeds: Plasmoid.configuration.showOffLeds
 
-    readonly property bool useGlyphs: Plasmoid.configuration.useGlyphs
+    // Glyphs smaller than this are unreadable, so thin panels get dots
+    readonly property bool useGlyphs: Plasmoid.configuration.useGlyphs && dotSize >= 8
 
     readonly property int dots: showSeconds ? 6 : 4
 
     readonly property color onColor: Plasmoid.configuration.useCustomColorForActive ? Plasmoid.configuration.customColorForActive : Kirigami.Theme.textColor
     readonly property color offColor: Plasmoid.configuration.useCustomColorForInactive ? Plasmoid.configuration.customColorForInactive : Qt.rgba(onColor.r, onColor.g, onColor.b, 0.2)
-
-    readonly property int dotSizeForWidth: Math.max(0, (width - 2 * sideMargin - (dots - 1) * gap) / dots)
-    readonly property int dotSize: vertical ? dotSizeForWidth : Math.min((height - 5 * gap) / 4, dotSizeForWidth)
 
     property bool wasExpanded: false
 
