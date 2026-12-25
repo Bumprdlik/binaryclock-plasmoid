@@ -24,6 +24,11 @@ decoration.
 
 ## Install
 
+From the [KDE Store](https://store.kde.org/p/2385284/): right-click a panel → Add
+or Manage Widgets → Get New Widgets…, and search for "Alien Binary Clock".
+
+Or from this repository:
+
 ```
 git clone https://github.com/Bumprdlik/binaryclock-plasmoid
 cd binaryclock-plasmoid
