@@ -1,0 +1,58 @@
+/*
+ * SPDX-FileCopyrightText: 2014 Joseph Wenninger <jowenn@kde.org>
+ * SPDX-FileCopyrightText: 2018 Piotr Kąkol <piotrkakol@protonmail.com>
+ *
+ * Based on fuzzy-clock main.qml:
+ * SPDX-FileCopyrightText: 2013 Heena Mahour <heena393@gmail.com>
+ * SPDX-FileCopyrightText: 2013 Sebastian Kügler <sebas@kde.org>
+ * SPDX-FileCopyrightText: 2014 Kai Uwe Broulik <kde@privat.broulik.de>
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Modified 2026-12-25 from kdeplasma-addons 6.8.4, see README.md
+ */
+pragma ComponentBehavior: Bound
+
+import QtQml
+import QtQuick
+import QtQuick.Layouts
+
+import org.kde.plasma.plasmoid
+import org.kde.kirigami as Kirigami
+import org.kde.plasma.clock
+import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.workspace.calendar as PlasmaCalendar
+
+PlasmoidItem {
+    id: root
+
+    property bool showSeconds: Plasmoid.configuration.showSeconds
+    property int hours: clockSource.dateTime.getHours()
+    property int minutes: clockSource.dateTime.getMinutes()
+    property int seconds: clockSource.dateTime.getSeconds()
+    width: Kirigami.Units.gridUnit * 10
+    height: Kirigami.Units.gridUnit * 4
+
+    Plasmoid.backgroundHints: PlasmaCore.Types.DefaultBackground | PlasmaCore.Types.ConfigurableBackground
+    // Use the whole thickness of a vertical panel, without the panel's own margins
+    Plasmoid.constraintHints: Plasmoid.formFactor === PlasmaCore.Types.Vertical ? Plasmoid.CanFillArea : Plasmoid.NoHint
+    preferredRepresentation: compactRepresentation
+
+    // keep this consistent with toolTipMainText and toolTipSubText in analog-clock
+    toolTipMainText: Qt.locale().toString(clockSource.dateTime, "dddd")
+    toolTipSubText: Qt.locale().toString(clockSource.dateTime, Qt.locale().timeFormat(Locale.LongFormat)) + "\n" + Qt.locale().toString(clockSource.dateTime, Qt.locale().dateFormat(Locale.LongFormat).replace(/(^dddd.?\s)|(,?\sdddd$)/, ""))
+
+    Clock {
+        id: clockSource
+        trackSeconds: root.showSeconds || root.compactRepresentationItem.mouseArea.containsMouse
+    }
+
+    compactRepresentation: BinaryClock { }
+
+    fullRepresentation: PlasmaCalendar.MonthView {
+        Layout.minimumWidth: Kirigami.Units.gridUnit * 20
+        Layout.minimumHeight: Kirigami.Units.gridUnit * 20
+
+        today: clockSource.dateTime
+    }
+}

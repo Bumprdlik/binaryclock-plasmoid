@@ -1,0 +1,15 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "Joseph Wenninger" }, { "Name": "Piotr Kąkol" }],
+        "Category": "Date and Time",
+        "Description": "KDE Binary Clock that scales to the full width of a vertical panel",
+        "Icon": "preferences-system-time",
+        "Id": "org.local.binaryclock",
+        "License": "GPL-2.0+",
+        "Name": "Binary Clock (responsive)",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": ["org.kde.plasma.time", "org.kde.plasma.date"],
+    "KPackageStructure": "Plasma/Applet"
+}
