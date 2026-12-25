@@ -36,5 +36,13 @@ existing clock → Show Alternatives….
 
 ## License
 
-GPL-2.0-or-later, like the original. The upstream authors are listed in the file
-headers.
+GPL-2.0-or-later, the same as the original; see [LICENSE](LICENSE).
+
+The original is KDE's
+[Binary Clock](https://invent.kde.org/plasma/kdeplasma-addons/-/tree/v6.8.4/applets/binary-clock)
+by Joseph Wenninger, Piotr Kąkol and Bharadwaj Raju, based on earlier work by
+Riccardo Iaconelli, Davide Bettio and other KDE developers. All of them are
+credited in the file headers.
+
+Changed in this fork: sizing for any panel, the alien glyphs, and the setting to
+switch between glyphs and dots.
