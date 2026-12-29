@@ -1,0 +1,135 @@
+# Czech translation. Corrections from native speakers are welcome.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_io.github.bumprdlik.binaryclock\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-29 23:33+0100\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: package/contents/config/config.qml
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Vzhled"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@title:group The time or the date"
+msgid "Show:"
+msgstr "Zobrazit:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:radio"
+msgid "Time"
+msgstr "Čas"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:radio"
+msgid "Date"
+msgstr "Datum"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Date while the mouse is over the clock"
+msgstr "Datum, když je myš nad hodinami"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:listbox The order of the day, month and year"
+msgid "Date order:"
+msgstr "Pořadí data:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "As in the system's region"
+msgstr "Podle oblasti nastavené v systému"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Day, month, year"
+msgstr "Den, měsíc, rok"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Month, day, year"
+msgstr "Měsíc, den, rok"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Year, month, day"
+msgstr "Rok, měsíc, den"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Seconds, and the year in the date"
+msgstr "Sekundy a v datu rok"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Seconds"
+msgstr "Sekundy"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Year"
+msgstr "Rok"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Inactive lights"
+msgstr "Neaktivní světla"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Alien glyphs instead of dots"
+msgstr "Mimozemské znaky místo teček"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Glow around active lights"
+msgstr "Záře kolem aktivních světel"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Lights fade in and out"
+msgstr "Světla se plynule rozsvěcují a zhasínají"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Tooltip with the time and date"
+msgstr "Nápověda s časem a datem"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:spinbox Space between the lights and the edges of the panel"
+msgid "Edge margin:"
+msgstr "Okraj:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:valuesuffix automatic margin"
+msgid "Automatic"
+msgstr "Automaticky"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:valuesuffix pixels"
+msgid "%1 px"
+msgstr "%1 px"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Use custom color for:"
+msgstr "Použít vlastní barvu pro:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Active lights"
+msgstr "Aktivní světla"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Active lights of the date"
+msgstr "Aktivní světla data"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Inactive lights of the date"
+msgstr "Neaktivní světla data"

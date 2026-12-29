@@ -1,0 +1,135 @@
+# Portuguese translation. Corrections from native speakers are welcome.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_io.github.bumprdlik.binaryclock\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-29 23:33+0100\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: package/contents/config/config.qml
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Aparência"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@title:group The time or the date"
+msgid "Show:"
+msgstr "Mostrar:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:radio"
+msgid "Time"
+msgstr "Hora"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:radio"
+msgid "Date"
+msgstr "Data"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Date while the mouse is over the clock"
+msgstr "Data enquanto o ponteiro está sobre o relógio"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:listbox The order of the day, month and year"
+msgid "Date order:"
+msgstr "Ordem da data:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "As in the system's region"
+msgstr "De acordo com a região do sistema"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Day, month, year"
+msgstr "Dia, mês, ano"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Month, day, year"
+msgstr "Mês, dia, ano"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Year, month, day"
+msgstr "Ano, mês, dia"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Seconds, and the year in the date"
+msgstr "Segundos, e o ano na data"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Seconds"
+msgstr "Segundos"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Year"
+msgstr "Ano"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Inactive lights"
+msgstr "Luzes desligadas"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Alien glyphs instead of dots"
+msgstr "Símbolos alienígenas em vez de pontos"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Glow around active lights"
+msgstr "Brilho ao redor das luzes ligadas"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Lights fade in and out"
+msgstr "As luzes acendem e apagam gradualmente"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Tooltip with the time and date"
+msgstr "Dica com a hora e a data"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:spinbox Space between the lights and the edges of the panel"
+msgid "Edge margin:"
+msgstr "Margem da borda:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:valuesuffix automatic margin"
+msgid "Automatic"
+msgstr "Automática"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:valuesuffix pixels"
+msgid "%1 px"
+msgstr "%1 px"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Use custom color for:"
+msgstr "Usar cor personalizada para:"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Active lights"
+msgstr "Luzes ligadas"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Active lights of the date"
+msgstr "Luzes ligadas da data"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Inactive lights of the date"
+msgstr "Luzes desligadas da data"

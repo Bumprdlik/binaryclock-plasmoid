@@ -68,6 +68,13 @@ Until then Plasma keeps running the old version, so new settings have no effect.
 - **1.1**: optional glow around the lit lights, adjustable edge margin
 - **1.0**: first release
 
+## Translations
+
+English, Czech, Esperanto, French, German, Polish, Portuguese and Spanish. Except for English and Czech
+no native speaker has checked them yet, so corrections are welcome: edit the file of your language in
+`po/`, run `./build-translations.sh` (it needs gettext) and open a pull request. The script also says
+how to start a new language.
+
 ## Support
 
 If you like it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/bumprdlik). The widget stays free either way.
