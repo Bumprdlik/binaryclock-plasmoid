@@ -68,6 +68,10 @@ Until then Plasma keeps running the old version, so new settings have no effect.
 - **1.1**: optional glow around the lit lights, adjustable edge margin
 - **1.0**: first release
 
+## Support
+
+If you like it, you can [buy me a coffee on Ko-fi](https://ko-fi.com/bumprdlik). The widget stays free either way.
+
 ## License
 
 GPL-2.0-or-later, the same as the original; see [LICENSE](LICENSE).
