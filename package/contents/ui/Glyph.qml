@@ -27,15 +27,17 @@ Shape {
         fork: "M25 14 L56 28 M75 7 L56 28 V95 M10 63 L56 57",
         ho: "M24 5 V95 M3 37 L84 27 M52 51 L75 93",
         dai: "M3 37 H97 M66 0 L42 99 M50 67 L90 94",
-        caret: "M10 65 L50 25 L91 71"
+        caret: "M10 65 L50 25 L91 71",
+        mu: "M54 4 L20 82 L86 76 M66 50 L92 97"
     })
 
-    // Columns 0-3 (hours, minutes) match the watch face; it has no seconds, so 4-5 are made up
+    // Columns 0-3 (hours, minutes) match the watch face, except for "mu": the watch has a caret
+    // there, which fills only half of the height. It has no seconds, so 4-5 are made up.
     readonly property var layout: [
         ["corner", "tee", "less", "shi", "fork", "box"],
         ["shi", "tsu", "box", "tee", "corner", "caret"],
         ["u", "so", "fork", "ho", "less", "corner"],
-        ["dai", "ho", "caret", "fork", "tee", "u"]
+        ["dai", "ho", "mu", "fork", "tee", "u"]
     ]
 
     preferredRendererType: Shape.CurveRenderer

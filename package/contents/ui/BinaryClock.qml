@@ -61,13 +61,16 @@ Item {
 
     readonly property int formFactor: Plasmoid.formFactor
 
-    readonly property bool showSeconds: root.showSeconds
-
-    readonly property int hours: root.hours
-    readonly property int minutes: root.minutes
-    readonly property int seconds: root.seconds
-
-    readonly property int base: 10
+    // Two digits per number. The number of columns never depends on the mouse, so the date
+    // shown on hover has the year in place of the seconds, or no year at all.
+    readonly property int dots: (root.dateMode ? Plasmoid.configuration.showYear : root.showSeconds) ? 6 : 4
+    readonly property var numbers: {
+        if (!root.dateMode && !root.hoverDate) {
+            return [root.hours, root.minutes, root.seconds];
+        }
+        const order = dots === 6 ? root.dateOrder : root.dateOrder.replace("y", "");
+        return [...order].map(part => part === "d" ? root.day : part === "m" ? root.month : root.year);
+    }
 
     readonly property bool showOffLeds: Plasmoid.configuration.showOffLeds
 
@@ -77,10 +80,14 @@ Item {
     // The software renderer has no shader effects and would not draw the lit lights at all
     readonly property bool glow: Plasmoid.configuration.glow && GraphicsInfo.api !== GraphicsInfo.Software
 
-    readonly property int dots: showSeconds ? 6 : 4
-
-    readonly property color onColor: Plasmoid.configuration.useCustomColorForActive ? Plasmoid.configuration.customColorForActive : Kirigami.Theme.textColor
-    readonly property color offColor: Plasmoid.configuration.useCustomColorForInactive ? Plasmoid.configuration.customColorForInactive : Qt.rgba(onColor.r, onColor.g, onColor.b, 0.2)
+    // The date shown on hover can have its own colours. A widget that always shows the date has
+    // its own settings anyway, so it uses the normal ones.
+    readonly property bool ownActive: root.hoverDate && Plasmoid.configuration.useCustomColorForActiveDate
+    readonly property bool ownInactive: root.hoverDate && Plasmoid.configuration.useCustomColorForInactiveDate
+    readonly property color onColor: ownActive ? Plasmoid.configuration.customColorForActiveDate
+        : Plasmoid.configuration.useCustomColorForActive ? Plasmoid.configuration.customColorForActive : Kirigami.Theme.textColor
+    readonly property color offColor: ownInactive ? Plasmoid.configuration.customColorForInactiveDate
+        : Plasmoid.configuration.useCustomColorForInactive && !ownActive ? Plasmoid.configuration.customColorForInactive : Qt.rgba(onColor.r, onColor.g, onColor.b, 0.2)
 
     property bool wasExpanded: false
 
@@ -97,7 +104,7 @@ Item {
     GridLayout {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.verticalCenter: parent.verticalCenter
-        columns: main.showSeconds ? 6 : 4
+        columns: main.dots
         rowSpacing: main.gap
         columnSpacing: main.gap
         Repeater {
@@ -106,18 +113,18 @@ Item {
                 id: bitRepeater
                 required property var modelData
                 required property int index
-                model: [main.hours/main.base, main.hours%main.base, main.minutes/main.base, main.minutes%main.base, main.seconds/main.base, main.seconds%main.base]
+                model: 6
                 property var bit: modelData
                 Item {
                     id: light
-                    required property var modelData
                     required property int index
-                    property var timeVal: modelData
-                    visible: main.dotSize >= 0 && (main.showSeconds || index < 4)
+                    readonly property int number: main.numbers[Math.floor(index / 2)] ?? 0
+                    readonly property int digit: index % 2 ? number % 10 : Math.floor(number / 10)
+                    visible: main.dotSize >= 0 && index < main.dots
                     implicitWidth: main.dotSize
                     implicitHeight: main.dotSize
 
-                    readonly property bool lit: timeVal & bitRepeater.bit
+                    readonly property bool lit: digit & bitRepeater.bit
                     readonly property color lightColor: lit ? main.onColor : (main.showOffLeds ? main.offColor : "transparent")
 
                     // Two wide blurred copies and a narrow one under the light; the numbers are

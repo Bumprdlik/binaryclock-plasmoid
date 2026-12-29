@@ -22,11 +22,19 @@ decoration. This is 19:57:
 
 ![How to read the clock, with 19:57 as the example](images/how-to-read.png)
 
+The date reads the same way: DD MM, optionally YY, or in the order you choose.
+
+![The mouse moves over the clock and the time changes to the date](images/date-on-hover.gif)
+
 ## Settings
 
 ![Colour variants, with and without glow, and dots](images/colours.png)
 
-- inactive lights and seconds on or off
+- the time or the date; for both, add the widget twice
+- or the time, and the date while the mouse is over it, with its own colours if you
+  like (with seconds on, the date includes the year)
+- order of the day, month and year, by default as in the system's region
+- inactive lights, seconds and the tooltip on or off
 - alien glyphs or dots (panels thinner than about 40 px always get dots)
 - optional glow around the lit lights
 - margin between the lights and the edges of the panel, automatic by default
@@ -54,6 +62,8 @@ Until then Plasma keeps running the old version, so new settings have no effect.
 
 ## Changes
 
+- **1.3**: the date, always or while the mouse is over the clock; the tooltip can be
+  turned off; the bottom glyph of the third column fills its place better
 - **1.2**: own preview picture in the widget list
 - **1.1**: optional glow around the lit lights, adjustable edge margin
 - **1.0**: first release
@@ -68,5 +78,5 @@ by Joseph Wenninger, Piotr Kąkol and Bharadwaj Raju, based on earlier work by
 Riccardo Iaconelli, Davide Bettio and other KDE developers. All of them are
 credited in the file headers.
 
-Changed in this fork: sizing for any panel, the alien glyphs, the glow, and the
-settings for them and for the edge margin.
+Changed in this fork: sizing for any panel, the alien glyphs, the glow, the date, and
+the settings for them, the edge margin and the tooltip.

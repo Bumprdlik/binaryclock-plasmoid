@@ -26,10 +26,29 @@ import org.kde.plasma.workspace.calendar as PlasmaCalendar
 PlasmoidItem {
     id: root
 
+    // The date instead of the time, or only while the mouse is over the clock
+    readonly property bool dateMode: Plasmoid.configuration.showDate
+    readonly property bool hovered: compactRepresentationItem?.mouseArea.containsMouse ?? false
+    readonly property bool hoverDate: !dateMode && Plasmoid.configuration.dateOnHover && hovered
+    readonly property bool showToolTip: Plasmoid.configuration.showToolTip
+
     property bool showSeconds: Plasmoid.configuration.showSeconds
     property int hours: clockSource.dateTime.getHours()
     property int minutes: clockSource.dateTime.getMinutes()
     property int seconds: clockSource.dateTime.getSeconds()
+    readonly property int day: clockSource.dateTime.getDate()
+    readonly property int month: clockSource.dateTime.getMonth() + 1
+    readonly property int year: clockSource.dateTime.getFullYear() % 100
+
+    // "dmy", "mdy" or "ymd"
+    readonly property string dateOrder: ["", "dmy", "mdy", "ymd"][Plasmoid.configuration.dateOrder] || regionOrder
+    readonly property string regionOrder: {
+        // Without the quoted texts that some regions have in the format
+        const format = Qt.locale().dateFormat(Locale.ShortFormat).replace(/'[^']*'/g, "").toLowerCase();
+        const order = [...format].filter((c, i, all) => "dmy".includes(c) && all.indexOf(c) === i).join("");
+        return order.length === 3 ? order : "ymd";
+    }
+
     width: Kirigami.Units.gridUnit * 10
     height: Kirigami.Units.gridUnit * 4
 
@@ -39,12 +58,27 @@ PlasmoidItem {
     preferredRepresentation: compactRepresentation
 
     // keep this consistent with toolTipMainText and toolTipSubText in analog-clock
-    toolTipMainText: Qt.locale().toString(clockSource.dateTime, "dddd")
-    toolTipSubText: Qt.locale().toString(clockSource.dateTime, Qt.locale().timeFormat(Locale.LongFormat)) + "\n" + Qt.locale().toString(clockSource.dateTime, Qt.locale().dateFormat(Locale.LongFormat).replace(/(^dddd.?\s)|(,?\sdddd$)/, ""))
+    // Two empty texts mean no tooltip
+    toolTipMainText: !showToolTip ? "" : Qt.locale().toString(clockSource.dateTime, "dddd")
+    toolTipSubText: !showToolTip ? "" : Qt.locale().toString(clockSource.dateTime, Qt.locale().timeFormat(Locale.LongFormat)) + "\n" + Qt.locale().toString(clockSource.dateTime, Qt.locale().dateFormat(Locale.LongFormat).replace(/(^dddd.?\s)|(,?\sdddd$)/, ""))
+
+    // A tooltip that was shown once leaves its item behind in Plasma's ToolTipArea, which then
+    // shows an empty tooltip in spite of the empty texts. Setting an item and taking it away again
+    // clears that.
+    onShowToolTipChanged: {
+        if (!showToolTip) {
+            toolTipItem = noToolTip;
+            toolTipItem = null;
+        }
+    }
+    Item {
+        id: noToolTip
+        visible: false
+    }
 
     Clock {
         id: clockSource
-        trackSeconds: root.showSeconds || root.compactRepresentationItem.mouseArea.containsMouse
+        trackSeconds: (root.showSeconds && !root.dateMode) || (root.showToolTip && root.hovered)
     }
 
     compactRepresentation: BinaryClock { }

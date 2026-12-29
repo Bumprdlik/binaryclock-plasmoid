@@ -12,6 +12,27 @@
     <entry name="showSeconds" type="Bool">
       <default>true</default>
     </entry>
+    <entry name="showDate" type="Bool">
+      <label>Show the date instead of the time</label>
+      <default>false</default>
+    </entry>
+    <entry name="showYear" type="Bool">
+      <label>Year next to the day and month, only with showDate</label>
+      <default>false</default>
+    </entry>
+    <entry name="dateOnHover" type="Bool">
+      <label>Show the date while the mouse is over the clock</label>
+      <default>false</default>
+    </entry>
+    <entry name="dateOrder" type="Int">
+      <label>0 = as in the system's region, 1 = DMY, 2 = MDY, 3 = YMD</label>
+      <default>0</default>
+      <min>0</min>
+      <max>3</max>
+    </entry>
+    <entry name="showToolTip" type="Bool">
+      <default>true</default>
+    </entry>
     <entry name="useGlyphs" type="Bool">
       <default>true</default>
     </entry>
@@ -33,6 +54,18 @@
     </entry>
     <entry name="customColorForInactive" type="Color">
         <default>red</default>
+    </entry>
+    <entry name="useCustomColorForActiveDate" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="customColorForActiveDate" type="Color">
+        <default>orange</default>
+    </entry>
+    <entry name="useCustomColorForInactiveDate" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="customColorForInactiveDate" type="Color">
+        <default>saddlebrown</default>
     </entry>
     <entry name="useCustomColorForGrid" type="Bool">
       <default>false</default>

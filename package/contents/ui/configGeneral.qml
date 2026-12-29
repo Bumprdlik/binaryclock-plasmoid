@@ -18,6 +18,15 @@ import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
 
 KCM.SimpleKCM {
+    property alias cfg_showDate: showDateRadio.checked
+    property alias cfg_showYear: showYearCheckBox.checked
+    property alias cfg_dateOnHover: dateOnHoverCheckBox.checked
+    property alias cfg_dateOrder: dateOrderComboBox.currentIndex
+    property alias cfg_showToolTip: showToolTipCheckBox.checked
+    property alias cfg_useCustomColorForActiveDate: useCustomColorForActiveDateCheckBox.checked
+    property alias cfg_customColorForActiveDate: customColorForActiveDate.color
+    property alias cfg_useCustomColorForInactiveDate: useCustomColorForInactiveDateCheckBox.checked
+    property alias cfg_customColorForInactiveDate: customColorForInactiveDate.color
     property alias cfg_showOffLeds: showOffLedsCheckBox.checked
     property alias cfg_useGlyphs: useGlyphsCheckBox.checked
     property alias cfg_glow: glowCheckBox.checked
@@ -29,15 +38,54 @@ KCM.SimpleKCM {
     property alias cfg_customColorForInactive: customColorForInactive.color
 
     Kirigami.FormLayout {
+        QtControls.RadioButton {
+            Kirigami.FormData.label: i18nc("@title:group The time or the date", "Show:")
+            text: i18nc("@option:radio", "Time")
+            checked: !showDateRadio.checked
+        }
+
+        QtControls.RadioButton {
+            id: showDateRadio
+            text: i18nc("@option:radio", "Date")
+        }
+
         QtControls.CheckBox {
-            id: showOffLedsCheckBox
-            Kirigami.FormData.label: i18nc("@title:group The things being potentially shown are lights and seconds", "Show:")
-            text: i18nc("@option:check", "Inactive lights")
+            id: dateOnHoverCheckBox
+            visible: !showDateRadio.checked
+            text: i18nc("@option:check", "Date while the mouse is over the clock")
+        }
+
+        QtControls.ComboBox {
+            id: dateOrderComboBox
+            visible: showDateRadio.checked || dateOnHoverCheckBox.checked
+            Kirigami.FormData.label: i18nc("@label:listbox The order of the day, month and year", "Date order:")
+            model: [
+                i18nc("@item:inlistbox", "As in the system's region"),
+                i18nc("@item:inlistbox", "Day, month, year"),
+                i18nc("@item:inlistbox", "Month, day, year"),
+                i18nc("@item:inlistbox", "Year, month, day")
+            ]
+        }
+
+        Item {
+            Kirigami.FormData.isSection: true
         }
 
         QtControls.CheckBox {
             id: showSecondsCheckBox
-            text: i18nc("@option:check", "Seconds")
+            visible: !showDateRadio.checked
+            text: dateOnHoverCheckBox.checked ? i18nc("@option:check", "Seconds, and the year in the date") : i18nc("@option:check", "Seconds")
+        }
+
+        QtControls.CheckBox {
+            id: showYearCheckBox
+            visible: showDateRadio.checked
+            text: i18nc("@option:check", "Year")
+        }
+
+        QtControls.CheckBox {
+            id: showOffLedsCheckBox
+            text: i18nc("@option:check", "Inactive lights")
         }
 
         QtControls.CheckBox {
@@ -48,6 +96,11 @@ KCM.SimpleKCM {
         QtControls.CheckBox {
             id: glowCheckBox
             text: i18nc("@option:check", "Glow around active lights")
+        }
+
+        QtControls.CheckBox {
+            id: showToolTipCheckBox
+            text: i18nc("@option:check", "Tooltip with the time and date")
         }
 
         Item {
@@ -94,6 +147,35 @@ KCM.SimpleKCM {
             KQuickControls.ColorButton {
                 id:customColorForInactive
                 enabled: useCustomColorForInactiveCheckBox.checked
+            }
+        }
+
+        // Only for the date on hover; a widget that always shows the date uses the two above
+        RowLayout {
+            visible: !showDateRadio.checked && dateOnHoverCheckBox.checked
+
+            QtControls.CheckBox {
+                id: useCustomColorForActiveDateCheckBox
+                text: i18nc("@option:check", "Active lights of the date")
+            }
+
+            KQuickControls.ColorButton {
+                id: customColorForActiveDate
+                enabled: useCustomColorForActiveDateCheckBox.checked
+            }
+        }
+
+        RowLayout {
+            visible: !showDateRadio.checked && dateOnHoverCheckBox.checked
+
+            QtControls.CheckBox {
+                id: useCustomColorForInactiveDateCheckBox
+                text: i18nc("@option:check", "Inactive lights of the date")
+            }
+
+            KQuickControls.ColorButton {
+                id: customColorForInactiveDate
+                enabled: useCustomColorForInactiveDateCheckBox.checked
             }
         }
     }
