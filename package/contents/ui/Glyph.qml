@@ -11,7 +11,8 @@ Shape {
 
     required property int row
     required property int column
-    property bool lit: false
+    // 0 = off, 1 = lit
+    property real level: 0
     property color color: "white"
 
     // Paths in a 100x100 box
@@ -50,7 +51,7 @@ Shape {
         scale: Qt.size(glyph.width / 100, glyph.height / 100)
         strokeColor: Qt.rgba(glyph.color.r, glyph.color.g, glyph.color.b, 1)
         // Lit strokes are bolder, as on the watch face
-        strokeWidth: glyph.width * (glyph.lit ? 0.16 : 0.104)
+        strokeWidth: glyph.width * (0.104 + 0.056 * glyph.level)
         fillColor: "transparent"
         capStyle: ShapePath.FlatCap
         joinStyle: ShapePath.MiterJoin

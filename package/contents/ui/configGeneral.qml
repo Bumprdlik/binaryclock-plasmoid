@@ -30,6 +30,7 @@ KCM.SimpleKCM {
     property alias cfg_showOffLeds: showOffLedsCheckBox.checked
     property alias cfg_useGlyphs: useGlyphsCheckBox.checked
     property alias cfg_glow: glowCheckBox.checked
+    property alias cfg_fade: fadeCheckBox.checked
     property alias cfg_edgeMargin: edgeMarginSpinBox.value
     property alias cfg_showSeconds: showSecondsCheckBox.checked
     property alias cfg_useCustomColorForActive: useCustomColorForActiveCheckBox.checked
@@ -96,6 +97,11 @@ KCM.SimpleKCM {
         QtControls.CheckBox {
             id: glowCheckBox
             text: i18nc("@option:check", "Glow around active lights")
+        }
+
+        QtControls.CheckBox {
+            id: fadeCheckBox
+            text: i18nc("@option:check", "Lights fade in and out")
         }
 
         QtControls.CheckBox {

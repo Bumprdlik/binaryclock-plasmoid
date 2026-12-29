@@ -89,6 +89,18 @@ Item {
     readonly property color offColor: ownInactive ? Plasmoid.configuration.customColorForInactiveDate
         : Plasmoid.configuration.useCustomColorForInactive && !ownActive ? Plasmoid.configuration.customColorForInactive : Qt.rgba(onColor.r, onColor.g, onColor.b, 0.2)
 
+    // How long a light fades in or out; nothing when the animations are turned off in the system
+    readonly property int fadeTime: Plasmoid.configuration.fade ? Math.round(Kirigami.Units.longDuration * 1.25) : 0
+    component Fade: Behavior {
+        enabled: main.fadeTime > 0
+        ColorAnimation { duration: main.fadeTime }
+    }
+    // The date shown on hover may have other colours
+    property color shownOnColor: onColor
+    Fade on shownOnColor { }
+    property color shownOffColor: offColor
+    Fade on shownOffColor { }
+
     property bool wasExpanded: false
 
     readonly property alias mouseArea: mouseArea
@@ -125,16 +137,30 @@ Item {
                     implicitHeight: main.dotSize
 
                     readonly property bool lit: digit & bitRepeater.bit
-                    readonly property color lightColor: lit ? main.onColor : (main.showOffLeds ? main.offColor : "transparent")
+                    // 0 = off, 1 = lit, and between them while it changes
+                    property real level: lit ? 1 : 0
+                    Behavior on level {
+                        enabled: main.fadeTime > 0
+                        NumberAnimation { duration: main.fadeTime; easing.type: Easing.InOutQuad }
+                    }
+                    readonly property color lightColor: {
+                        const on = main.shownOnColor, off = main.shownOffColor;
+                        // An invisible light only gets fainter, its colour does not change
+                        const from = main.showOffLeds ? off : Qt.rgba(on.r, on.g, on.b, 0);
+                        return level >= 1 ? on : level <= 0 ? from : Qt.rgba(from.r + (on.r - from.r) * level,
+                            from.g + (on.g - from.g) * level, from.b + (on.b - from.b) * level, from.a + (on.a - from.a) * level);
+                    }
+                    readonly property bool glowing: main.glow && level > 0
 
                     // Two wide blurred copies and a narrow one under the light; the numbers are
                     // blur radii relative to its size. One copy is too faint for thin strokes.
                     Repeater {
-                        model: main.glow && light.lit ? [1.5, 1.5, 0.7] : []
+                        model: light.glowing ? [1.5, 1.5, 0.7] : []
                         MultiEffect {
                             required property real modelData
                             readonly property real radius: main.dotSize * modelData
                             anchors.fill: parent
+                            opacity: light.level
                             source: shape
                             blurEnabled: true
                             blur: 1
@@ -158,7 +184,7 @@ Item {
                             visible: main.useGlyphs
                             row: bitRepeater.index
                             column: light.index
-                            lit: light.lit
+                            level: light.level
                             color: light.lightColor
                         }
                     }
