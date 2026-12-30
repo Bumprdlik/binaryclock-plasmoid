@@ -37,6 +37,7 @@ The date reads the same way: DD MM, optionally YY, or in the order you choose.
 - inactive lights, seconds and the tooltip on or off
 - alien glyphs or dots (panels thinner than about 40 px always get dots)
 - optional glow around the lit lights
+- lights fade in and out when they change, or switch at once
 - margin between the lights and the edges of the panel, automatic by default
 - custom colours for active and inactive lights
 
@@ -62,6 +63,8 @@ Until then Plasma keeps running the old version, so new settings have no effect.
 
 ## Changes
 
+- **1.4**: lights fade in and out when they change (can be turned off); translated into Chinese
+  (simplified), Czech, Esperanto, French, German, Japanese, Polish, Portuguese and Spanish
 - **1.3**: the date, always or while the mouse is over the clock; the tooltip can be
   turned off; the bottom glyph of the third column fills its place better
 - **1.2**: own preview picture in the widget list
@@ -70,7 +73,7 @@ Until then Plasma keeps running the old version, so new settings have no effect.
 
 ## Translations
 
-English, Czech, Esperanto, French, German, Polish, Portuguese and Spanish. Except for English and Czech
+English, Chinese (simplified), Czech, Esperanto, French, German, Japanese, Polish, Portuguese and Spanish. Except for English and Czech
 no native speaker has checked them yet, so corrections are welcome: edit the file of your language in
 `po/`, run `./build-translations.sh` (it needs gettext) and open a pull request. The script also says
 how to start a new language.

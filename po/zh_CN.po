@@ -1,0 +1,135 @@
+# Simplified Chinese translation. Corrections from native speakers are welcome.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_io.github.bumprdlik.binaryclock\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-30 01:32+0100\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: package/contents/config/config.qml
+msgctxt "@title"
+msgid "Appearance"
+msgstr "外观"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@title:group The time or the date"
+msgid "Show:"
+msgstr "显示："
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:radio"
+msgid "Time"
+msgstr "时间"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:radio"
+msgid "Date"
+msgstr "日期"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Date while the mouse is over the clock"
+msgstr "鼠标悬停在时钟上时显示日期"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:listbox The order of the day, month and year"
+msgid "Date order:"
+msgstr "日期顺序："
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "As in the system's region"
+msgstr "按照系统的区域设置"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Day, month, year"
+msgstr "日、月、年"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Month, day, year"
+msgstr "月、日、年"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:inlistbox"
+msgid "Year, month, day"
+msgstr "年、月、日"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Seconds, and the year in the date"
+msgstr "秒，以及日期中的年份"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Seconds"
+msgstr "秒"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Year"
+msgstr "年份"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Inactive lights"
+msgstr "熄灭的灯"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Alien glyphs instead of dots"
+msgstr "用外星符号代替圆点"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Glow around active lights"
+msgstr "点亮的灯周围有光晕"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Lights fade in and out"
+msgstr "灯光渐亮渐灭"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Tooltip with the time and date"
+msgstr "显示时间和日期的工具提示"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@label:spinbox Space between the lights and the edges of the panel"
+msgid "Edge margin:"
+msgstr "边距："
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:valuesuffix automatic margin"
+msgid "Automatic"
+msgstr "自动"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@item:valuesuffix pixels"
+msgid "%1 px"
+msgstr "%1 像素"
+
+#: package/contents/ui/configGeneral.qml
+msgid "Use custom color for:"
+msgstr "使用自定义颜色："
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Active lights"
+msgstr "点亮的灯"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Active lights of the date"
+msgstr "日期中点亮的灯"
+
+#: package/contents/ui/configGeneral.qml
+msgctxt "@option:check"
+msgid "Inactive lights of the date"
+msgstr "日期中熄灭的灯"
